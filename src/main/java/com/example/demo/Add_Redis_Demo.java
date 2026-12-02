@@ -37,7 +37,6 @@ public class Add_Redis_Demo {
         }
 
         stringRedisTemplate.opsForValue().set(Key,objectMapper.writeValueAsString(shop),30L, TimeUnit.MINUTES);
-
     */
         return Result.success(null);//应为shop，为了编译通过写入null
     }
