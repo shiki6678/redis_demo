@@ -1,13 +1,12 @@
 package com.example.demo;
 
-import io.netty.util.internal.StringUtil;
+import com.example.demo.common.Result;
+import com.example.demo.common.Shop;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.*;
 import tools.jackson.databind.ObjectMapper;
-
-import java.util.concurrent.TimeUnit;
 
 @RestController
 @RequiredArgsConstructor
@@ -42,4 +41,17 @@ public class Add_Redis_Demo {
     */
         return Result.success(null);//应为shop，为了编译通过写入null
     }
+
+    @PostMapping("/update")
+    public Result updateShop(@RequestBody Integer shopId){
+        String Key = "Shop:detail" + shopId;
+        //Shop shop=Mapper.updateById(shopId);
+
+        stringRedisTemplate.delete(Key);
+
+        return Result.success(null);//应为shop，为了编译通过写入null
+    }
+
+
+
 }
