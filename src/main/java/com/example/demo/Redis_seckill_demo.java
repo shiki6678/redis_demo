@@ -22,21 +22,23 @@ import java.util.concurrent.TimeUnit;
 public class Redis_seckill_demo {
 
     private final StringRedisTemplate stringRedisTemplate;
-    private final String ID=UUID.randomUUID().toString()+"-";
+    private final String ID = UUID.randomUUID().toString() + "-";
     private final static DefaultRedisScript<Long> unlock_script;
-    static{
-        unlock_script=new DefaultRedisScript<>();
+
+    static {
+        unlock_script = new DefaultRedisScript<>();
         unlock_script.setLocation(new ClassPathResource("unlock.lua"));
         unlock_script.setResultType(Long.class);
     }
 
-    public boolean GetLock(){
-        String ThreadId=Thread.currentThread().getName();
-        Boolean flag= stringRedisTemplate.opsForValue().setIfAbsent("lock:name",ID+ThreadId, Duration.ofSeconds(10L));
+    public boolean GetLock() {
+        String ThreadId = Thread.currentThread().getName();
+        Boolean flag = stringRedisTemplate.opsForValue().setIfAbsent("lock:name", ID + ThreadId, Duration.ofSeconds(10L));
         return Boolean.TRUE.equals(flag);
     }
-    public void Unlock(){
-        stringRedisTemplate.execute(unlock_script, Collections.singletonList("lock:name"),ID+Thread.currentThread().getName());
+
+    public void Unlock() {
+        stringRedisTemplate.execute(unlock_script, Collections.singletonList("lock:name"), ID + Thread.currentThread().getName());
     }
 
 }
