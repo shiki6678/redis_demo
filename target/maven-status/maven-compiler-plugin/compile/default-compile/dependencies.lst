@@ -79,6 +79,11 @@ classpath:D:\JAVA\MAVEN\maven_repo\org\springframework\spring-beans\7.1.0\spring
 classpath:D:\JAVA\MAVEN\maven_repo\org\springframework\boot\spring-boot\4.2.0\spring-boot-4.2.0.jar	1395854:1795110963000
 classpath:D:\JAVA\MAVEN\maven_repo\org\springframework\spring-context\7.1.0\spring-context-7.1.0.jar	1409159:1795096516000
 classpath:D:\JAVA\MAVEN\maven_repo\org\projectlombok\lombok\1.18.48\lombok-1.18.48.jar	2055065:1788295256000
+classpath:D:\JAVA\MAVEN\maven_repo\org\springframework\boot\spring-boot-starter-rabbitmq\4.2.0\spring-boot-starter-rabbitmq-4.2.0.jar	4764:1796468085173
+classpath:D:\JAVA\MAVEN\maven_repo\org\springframework\boot\spring-boot-rabbitmq\4.2.0\spring-boot-rabbitmq-4.2.0.jar	103097:1796468085491
+classpath:D:\JAVA\MAVEN\maven_repo\org\springframework\amqp\spring-rabbit\4.2.0\spring-rabbit-4.2.0.jar	645080:1796468085733
+classpath:D:\JAVA\MAVEN\maven_repo\org\springframework\amqp\spring-amqp\4.2.0\spring-amqp-4.2.0.jar	240520:1796468085045
+classpath:D:\JAVA\MAVEN\maven_repo\com\rabbitmq\amqp-client\5.37.1\amqp-client-5.37.1.jar	741139:1796468085691
 classpath:D:\JAVA\MAVEN\maven_repo\com\baomidou\mybatis-plus-spring-boot4-starter\3.5.16\mybatis-plus-spring-boot4-starter-3.5.16.jar	20130:1795845675285
 classpath:D:\JAVA\MAVEN\maven_repo\com\baomidou\mybatis-plus\3.5.16\mybatis-plus-3.5.16.jar	5776:1795845674575
 classpath:D:\JAVA\MAVEN\maven_repo\com\baomidou\mybatis-plus-core\3.5.16\mybatis-plus-core-3.5.16.jar	375613:1795845674832

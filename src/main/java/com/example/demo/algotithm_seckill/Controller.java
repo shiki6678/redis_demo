@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/redis")
 public class Controller {
     private final SkillService skillService;
+    private final OrderWriteService orderWriteService;
     @PostMapping("/add")
     public Result addSeckill(@RequestParam Integer shopId){
         skillService.addSeckill(shopId);
@@ -19,7 +20,12 @@ public class Controller {
     public Result getSeckill(@RequestParam Integer shopId,
                              @RequestParam Integer userId){
 
-        return Result.success(skillService.getSeckill(shopId,userId));
+        return skillService.getSeckill(shopId,userId);
     }
 
+    @GetMapping("/order")
+    public Result getOrder(@RequestParam Integer shopId,
+                           @RequestParam Integer userId) {
+        return orderWriteService.getOrder(shopId, userId);
+    }
 }

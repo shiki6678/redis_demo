@@ -1,3 +1,7 @@
+com\example\demo\algotithm_seckill\OrderWriteService.class
+com\example\demo\algotithm_seckill\OrderMessage.class
+com\example\demo\algotithm_seckill\OrderPublisher.class
+com\example\demo\algotithm_seckill\OrderMqConfig.class
 com\example\demo\algotithm_seckill\Controller.class
-com\example\demo\algotithm_seckill\Mapper.class
-com\example\demo\algotithm_seckill\Service.class
+com\example\demo\algotithm_seckill\OrderConsumer.class
+com\example\demo\algotithm_seckill\OrderOutboxRelay.class

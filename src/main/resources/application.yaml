@@ -12,8 +12,35 @@ spring:
           max-wait: 100ms
       host: localhost
       port: 6379
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    connection-timeout: 3s
+    template:
+      mandatory: true
+    listener:
+      simple:
+        acknowledge-mode: auto
+        prefetch: 10
+        default-requeue-rejected: false
+        retry:
+          enabled: true
+          max-retries: 3
+          initial-interval: 1s
+          multiplier: 2
+          max-interval: 5s
   datasource:
     url: jdbc:mysql://localhost:3306/redis_demo
     driver-class-name: com.mysql.cj.jdbc.Driver
     username: root
     password: 241023
+
+seckill:
+  outbox:
+    enabled: true
+    poll-delay-ms: 1000
+    confirm-timeout-ms: 5000

@@ -10,10 +10,11 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
-@Transactional
 public class SkillService {
     private final SkillMapper skillMapper;
     private final StringRedisTemplate stringRedisTemplate;
@@ -26,7 +27,11 @@ public class SkillService {
         isGet.setResultType(Long.class);
     }
 
+    @Transactional
     public void addSeckill(Integer shopId) {
+        if (shopId == null || shopId <= 0) {
+            throw new IllegalArgumentException("shopId 必须大于 0");
+        }
         Seckill seckill=new Seckill(shopId,100);
         skillMapper.insert(seckill);
         String stock="redis:seckill:"+shopId;
@@ -34,16 +39,25 @@ public class SkillService {
     }
 
     public Result getSeckill(Integer shopId,Integer userId) {
+        if (shopId == null || shopId <= 0 || userId == null || userId <= 0) {
+            return Result.error("shopId 和 userId 必须大于 0");
+        }
+        String orderId = UUID.randomUUID().toString();
         String stock="redis:seckill:"+shopId,order="order:set:"+shopId;
         Long result= stringRedisTemplate.execute(
                 isGet,
-               List.of(stock,order),
-                userId.toString()
+                List.of(stock, order, OrderMqConfig.OUTBOX, OrderMqConfig.orderIdsKey(shopId)),
+                userId.toString(), shopId.toString(), orderId
         );
-        int r=result.intValue();
-        if(r!=1){
-            return Result.error("重复下单或库存不足");
+        if (result == null) {
+            return Result.error("秒杀处理失败，请查询订单后重试");
         }
-        return Result.success("成功");
+        return switch (result.intValue()) {
+            case 1 -> Result.success(Map.of("orderId", orderId, "status", "PROCESSING"));
+            case 0 -> Result.error("库存不足");
+            case 2 -> Result.error("不能重复下单，可查询已有订单");
+            case -1 -> Result.error("秒杀活动尚未初始化");
+            default -> Result.error("秒杀处理失败");
+        };
     }
 }
