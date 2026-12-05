@@ -2,10 +2,7 @@ package com.example.demo.algotithm_seckill;
 
 import com.example.demo.common.Result;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequiredArgsConstructor
@@ -13,8 +10,16 @@ import org.springframework.web.bind.annotation.RestController;
 public class Controller {
     private final SkillService skillService;
     @PostMapping("/add")
-    public Result addSeckill(@RequestBody Integer shopId){
+    public Result addSeckill(@RequestParam Integer shopId){
         skillService.addSeckill(shopId);
         return Result.success();
     }
+
+    @PostMapping("/get")
+    public Result getSeckill(@RequestParam Integer shopId,
+                             @RequestParam Integer userId){
+
+        return Result.success(skillService.getSeckill(shopId,userId));
+    }
+
 }

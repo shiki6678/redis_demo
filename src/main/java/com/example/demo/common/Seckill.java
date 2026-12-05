@@ -11,7 +11,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class Seckill {
-    @TableId(value = "skill_id", type = IdType.AUTO)
+    @TableId(value = "id", type = IdType.AUTO)
     private Integer Id;
     private Integer sum;
 }
